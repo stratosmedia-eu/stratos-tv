@@ -1,0 +1,55 @@
+// Stratos loader (CAPI-21b), timing from LOADER-SPEC.md. Only the orbit wrapper turns.
+.stratosLoader {
+	position: relative;
+	display: inline-block;
+	flex: none;
+	// 300 ms wait, then a 150 ms fade-in.
+	animation: stratosReveal 150ms cubic-bezier(0.2, 0, 0, 1) 300ms both;
+}
+
+.layer {
+	position: absolute;
+	top: 0;
+	left: 0;
+	display: block;
+}
+
+.orbit {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	transform-origin: 50% 50%;
+	animation: stratosOrbit 1600ms infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.orbit {
+		animation-duration: 4000ms;
+	}
+}
+
+@keyframes stratosReveal {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+// Two half turns that share their end speeds, so the loop has no stop at the seam.
+@keyframes stratosOrbit {
+	0% {
+		transform: rotate(0deg);
+		animation-timing-function: cubic-bezier(0.3333, 0.1833, 0.6667, 0.5167);
+	}
+	50% {
+		transform: rotate(180deg);
+		animation-timing-function: cubic-bezier(0.3333, 0.4833, 0.6667, 0.8167);
+	}
+	100% {
+		transform: rotate(360deg);
+	}
+}
